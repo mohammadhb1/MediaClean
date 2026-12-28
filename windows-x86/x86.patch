@@ -1,0 +1,263 @@
+--- a/src/app.cpp
++++ b/src/app.cpp
+@@ -1366,5 +1366,5 @@
+         f.check("animation", T(L"حرکت نرم نوار پیشرفت", L"Smooth progress animation"));
+         f.check("low", T(L"حالت کم‌مصرف", L"Economy mode"));
+-        f.edit("threads", T(L"تعداد کارهای موازی، ۱ تا ۶", L"Concurrent jobs (1–6)"));
++        f.edit("threads", T(L"تعداد کارهای موازی، ۱ تا ۲", L"Concurrent jobs (1–2)"));
+         f.check("lowPriority", T(L"اولویت کمتر در پس‌زمینه", L"Lower worker priority"));
+         f.check("sound", T(L"صدای کوتاه هنگام پایان", L"Completion sound"));
+@@ -1389,5 +1389,5 @@
+         draft["accent"] = accent.read(draft);
+         draft.erase("accentIndex");
+-        draft["threads"] = num(val(draft, "threads"), 1, 1, 6);
++        draft["threads"] = num(val(draft, "threads"), 1, 1, 2);
+         if (f.result == 15) {
+             appearance::editor(draft, true);
+@@ -2760,5 +2760,5 @@
+                 if (((name.rfind(L"MediaClean-",0)==0 && name.size()>11 &&
+                     name.compare(name.size()-11,11,L"-Codecs.zip")==0) ||
+-                    name==L"imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl") &&
++                    name==L"imageio_ffmpeg-0.6.0-py3-none-win32.whl") &&
+                     ask(T(L"این بسته را به‌عنوان افزونهٔ کدک نصب کنم؟ با پاسخ منفی مثل آرشیو رسانه باز می‌شود.",
+                           L"Install this codec pack? Choose No to open it as a media archive."))) {
+--- a/src/app.manifest
++++ b/src/app.manifest
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+ <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+-<assemblyIdentity version="2.6.0.0" processorArchitecture="amd64" name="MediaClean.Desktop" type="win32"/>
++<assemblyIdentity version="2.6.0.0" processorArchitecture="x86" name="MediaClean.Desktop" type="win32"/>
+ <description>MediaClean Metadata Studio</description>
+ <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
+--- a/src/codec_fetch.py
++++ b/src/codec_fetch.py
+@@ -1,3 +1,3 @@
+-"""Fetch only the published Windows AMD64 wheel, after per-request approval."""
++"""Fetch only the published Windows x86 wheel, after per-request approval."""
+ from pathlib import Path
+ from tempfile import TemporaryDirectory
+@@ -9,5 +9,5 @@
+ from win_http import transfer
+ 
+-SOURCE = "https://files.pythonhosted.org/packages/2c/c6/fa760e12a2483469e2bf5058c5faff664acf66cadb4df2ad6205b016a73d/imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl"
++SOURCE = "https://files.pythonhosted.org/packages/a0/13/59da54728351883c3c1d9fca1710ab8eee82c7beba585df8f25ca925f08f/imageio_ffmpeg-0.6.0-py3-none-win32.whl"
+ 
+ 
+--- a/src/codec_manager.py
++++ b/src/codec_manager.py
+@@ -24,9 +24,9 @@
+ PACK = "MediaClean.Codecs"
+ EXE = "ffmpeg.exe"
+-PACK_SIZE = 87638016
+-PACK_HASH = "2ce797a0f88d7f067180338fb227f7b1928ea727bd9a4d7a1d022f7c52af71a3"
+-WHEEL_SIZE = 31246824
+-WHEEL_HASH = "02fa47c83703c37df6bfe4896aab339013f62bf02c5ebf2dce6da56af04ffc0a"
+-WHEEL_MEMBER = "imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe"
++PACK_SIZE = 49592832
++PACK_HASH = "67f43fd32c252d35948c5154486145c73c59e95c57e718c54fe650ff7f25fe48"
++WHEEL_SIZE = 19652251
++WHEEL_HASH = "196faa79366b4a82f95c0f4053191d2013f4714a715780f0ad2a68ff37483cc2"
++WHEEL_MEMBER = "imageio_ffmpeg/binaries/ffmpeg-win32-v4.2.2.exe"
+ LICENSES = {
+     "imageio-ffmpeg-LICENSE.txt": "eca73421d0c905a92e952a553d4d58919c5a507c2c2c76e3c0cf9ba408c299e4",
+@@ -34,8 +34,8 @@
+ }
+ NOTICES = (*LICENSES, "README.txt", "build.txt")
+-SCHEMA = "MediaClean.Codecs/1"
+-BAD_PACK = "Use imageio_ffmpeg-0.6.0-py3-none-win_amd64.whl or the original MediaClean Codecs ZIP."
++SCHEMA = "MediaClean.Codecs/x86/1"
++BAD_PACK = "Use imageio_ffmpeg-0.6.0-py3-none-win32.whl or a MediaClean x86 codec ZIP."
+ BAD_ENGINE = "FFmpeg is missing or changed. Reinstall the pack or verify the external file again."
+-BAD_CONFIG = "Invalid MediaClean.Plugins/codecs.json. The built-in engine is still available."
++BAD_CONFIG = "Invalid MediaClean.Plugins.x86/codecs.json. The built-in engine is still available."
+ 
+ 
+@@ -123,6 +123,6 @@
+             raise ValueError("Invalid Windows executable.")
+         f.seek(int.from_bytes(header[60:], "little"))
+-        if f.read(4) != b"PE\0\0":
+-            raise ValueError("Invalid Windows executable.")
++        if f.read(6) != b"PE\0\0\x4c\x01":
++            raise ValueError("Select a 32-bit Windows FFmpeg executable (x86).")
+     return fingerprint(path)
+ 
+@@ -222,5 +222,5 @@
+     def __init__(self):
+         home = Path(os.environ["MEDIACLEAN_HOME"]).resolve(strict=True)
+-        self.store = home / "MediaClean.Plugins"
++        self.store = home / "MediaClean.Plugins.x86"
+         self.config = self.store / "codecs.json"
+         self.sibling = home / PACK / EXE
+--- a/src/convert.hpp
++++ b/src/convert.hpp
+@@ -266,6 +266,6 @@
+         f.help(pack()?T(L"بستهٔ کدک فعال است. تبدیل صدا، ویدئو و تصویر به‌صورت محلی انجام می‌شود.",
+                           L"Codec pack active. Audio, video and images are converted locally.")
+-                     :T(L"نسخهٔ پایه • تصویر، H.264 و کپی جریان. برای تبدیل صدا یا دسترسی به کدک‌های بیشتر، «مدیریت کدک‌ها» را باز کنید.",
+-                          L"Base edition • images, H.264 and stream copy. Open Codecs to add audio encoding or more video codecs."),65);
++                     :T(L"موتور داخلی • تصویر، H.264، MP3، M4A، FLAC و WAV. برای بررسی گزینه‌های بیشتر «مدیریت کدک‌ها» را باز کنید.",
++                          L"Built in • images, H.264, MP3, M4A, FLAC and WAV. Open Codecs for additional formats."),65);
+         f.extraText=T(L"مدیریت کدک‌ها",L"Codecs");
+         f.okText=T(L"انتخاب پریست",L"Choose preset");
+@@ -310,5 +310,5 @@
+         };
+         const bool audio=type()=="music";
+-        const bool mp3=audio && pack() && contains(cap.at("audio"),"mp3");
++        const bool mp3=audio && contains(cap.at("audio"),"mp3");
+         if(audio) {
+             if(mp3) {
+@@ -320,5 +320,5 @@
+                       L"Fixed 96 kbps, about 2.9 MB for 4 minutes. Useful for speech and quick sharing. Music can lose detail."));
+             }
+-            if(pack() && contains(cap.at("audio"),"flac"))
++            if(contains(cap.at("audio"),"flac"))
+                 add("quality",T(L"کیفیت بالا",L"High quality"),
+                     T(L"خروجی FLAC با عمق ۲۴ بیت. مناسب نگهداری موسیقی با کیفیت بالا. معمولاً از MP3 حجیم‌تر است.",
+@@ -471,5 +471,5 @@
+         f.tip("action",T(L"دکمهٔ اصلی با انتخاب شما تغییر می‌کند. عملیات مدیریت روی نسخهٔ ذخیره‌شده انجام می‌شود.",
+                          L"The main button follows your selection. Management actions use saved settings."));
+-        if(type()=="music" && (!pack() || !contains(cap.at("audio"),"mp3")))
++        if(type()=="music" && !contains(cap.at("audio"),"mp3"))
+             f.help(T(L"برای پریست‌های MP3 به مرحلهٔ قبل برگردید و بستهٔ تکمیلی را در «مدیریت کدک‌ها» فعال کنید.",
+                      L"To use MP3 presets, go back and enable the extended engine in Codecs."),60);
+@@ -628,5 +628,6 @@
+                     T(L"پیش از تبدیل، توانایی کدگذار با یک فریم آزمایشی سنجیده می‌شود.",L"A synthetic frame tests the encoder before use."));
+             Choices sounds{{"copy",T(L"کپی صوت",L"Copy audio")},{"off",T(L"بی‌صدا",L"Mute")}};
+-            if(pack()){sounds.push_back({"aac",L"AAC"});sounds.push_back({"opus",L"Opus"});}
++            if(contains(cap.at("audio"),"m4a")) sounds.push_back({"aac",L"AAC"});
++            if(contains(cap.at("audio"),"opus")) sounds.push_back({"opus",L"Opus"});
+             c.combo("sound",T(L"مسیرهای صوتی",L"Audio tracks"),sounds,T(L"کپی برای حفظ صدای اصلی، تبدیل برای سازگاری بیشتر یا حجم کمتر.",L"Copy retains source audio. Encode for compatibility or smaller files."));
+             c.number("audioK",T(L"بیت‌ریت صوت • kbps",L"Audio bitrate • kbps"),16,512,T(L"برای هر مسیر صوتی که تبدیل می‌شود.",L"Applies to each encoded track."));
+--- a/src/convert.py
++++ b/src/convert.py
+@@ -188,5 +188,5 @@
+                     pic.convert("RGBA").save(dest, format="PNG")
+                     files[key + postfix] = str(dest)
+-        if info.get("audio") and codecs.caps()["pack"] and (kind == "music" or opt["sound"] != "off"):
++        if info.get("audio") and "wav" in codecs.caps()["audio"] and (kind == "music" or opt["sound"] != "off"):
+             wav = folder / (key + ".wav")
+             codecs.ff(["-i", path, "-map", "0:a:0", "-vn", "-t", "6", "-ac", "2", "-ar", "44100",
+--- a/src/convert_codecs.py
++++ b/src/convert_codecs.py
+@@ -6,4 +6,5 @@
+ """
+ 
++import hashlib
+ import math
+ import os
+@@ -441,4 +442,12 @@
+ 
+ 
++def packet_hash(path, track):
++    digest = ff(["-i", path, "-map", "0:" + track, "-c", "copy", "-f", "hash",
++                 "-hash", "sha256", "-"], seconds=86400).strip()
++    if not re.fullmatch(rb"SHA256=[0-9a-fA-F]{64}", digest) or hashlib.sha256().hexdigest().encode() in digest:
++        raise ValueError("No comparable data • " + track)
++    return digest
++
++
+ def encode(src, dst, opt, info, ratio=1., sample=False):
+     if opt["kind"] == "image":
+@@ -496,10 +505,13 @@
+             if info["audio"] and opt["sound"] == "copy":
+                 tracks.append("a")
++        # Legacy x86 encoders have no streamhash muxer. Compare each mapped
++        # stream separately so an absent or empty track cannot pass verification.
++        if "a" in tracks:
++            if len(info["audio"]) != len(result["audio"]):
++                raise ValueError("Audio track count mismatch")
++            tracks.remove("a")
++            tracks.extend(f"a:{i}" for i in range(len(info["audio"])))
+         for track in tracks:
+-            def packet_hash(p):
+-                return ff(["-i", p, "-map", "0:"+track, "-c", "copy", "-f",
+-                           "streamhash", "-hash", "sha256", "-"], seconds=86400).strip()
+-            source = packet_hash(src)
+-            if not source or source != packet_hash(dst):
++            if packet_hash(src, track) != packet_hash(dst, track):
+                 raise ValueError("Stream copy could not be verified • " + track)
+     result["encoder"] = enc
+--- a/src/extras.hpp
++++ b/src/extras.hpp
+@@ -23,6 +23,6 @@
+     f.choose("path", archive ? T(L"فایل WHL ناشر یا ZIP کدک‌های MediaClean", L"Publisher WHL or MediaClean Codecs ZIP")
+                              : T(L"مسیر محلی ffmpeg.exe", L"Local ffmpeg.exe"));
+-    f.help(archive ? T(L"فایل زیر را از PyPI بگیرید یا ZIP سازگار قبلی را انتخاب کنید. به استخراج یا نصب پایتون نیاز نیست.\nimageio_ffmpeg-0.6.0-py3-none-win_amd64.whl",
+-                       L"Select this PyPI file or a compatible MediaClean ZIP. No extraction or Python installation needed.\nimageio_ffmpeg-0.6.0-py3-none-win_amd64.whl")
++    f.help(archive ? T(L"بستهٔ ۳۲ بیتی قدیمی است. فقط برای فایل‌های قابل‌اعتماد استفاده کنید.\nimageio_ffmpeg-0.6.0-py3-none-win32.whl",
++                       L"Legacy 32-bit pack for trusted files only. Use this PyPI file or a matching x86 ZIP.\nimageio_ffmpeg-0.6.0-py3-none-win32.whl")
+                    : T(L"فقط یک فایل اجرایی مستقل از منبع مورد اعتماد انتخاب کنید. در مرحلهٔ بعد مسیر و شناسهٔ فایل را بررسی می‌کنید.",
+                        L"Choose a standalone executable from a trusted source. Check its path and fingerprint in the next step."), 78);
+@@ -131,6 +131,6 @@
+     const string action = f.result==15 ? "download" : actions.at(f.data.at("operation").get<int>());
+     if (action=="download") {
+-        if (ask(T(L"حدود ۳۰ مگابایت از files.pythonhosted.org دریافت شود؟ برنامه بستهٔ imageio-ffmpeg 0.6.0 و شناسهٔ FFmpeg 7.1 را بررسی و در MediaClean.Plugins نصب می‌کند. فایلی از صف ارسال نمی‌شود.",
+-                  L"Download about 30 MiB from files.pythonhosted.org? MediaClean verifies imageio-ffmpeg 0.6.0 and FFmpeg 7.1 before installation in MediaClean.Plugins. No queued files are sent.")))
++        if (ask(T(L"حدود ۱۹ مگابایت از files.pythonhosted.org دریافت شود؟ برنامه بستهٔ imageio-ffmpeg 0.6.0 و شناسهٔ FFmpeg 4.2.2 را بررسی و در MediaClean.Plugins.x86 نصب می‌کند. این نسخه قدیمی است. فقط فایل‌های قابل‌اعتماد را با آن باز کنید.",
++                  L"Download about 19 MiB from files.pythonhosted.org? MediaClean verifies imageio-ffmpeg 0.6.0 and FFmpeg 4.2.2 before installation in MediaClean.Plugins.x86. This legacy encoder should only process trusted files.")))
+             codecRequest("download",{{"confirmed",true}});
+         else codecRequest("status");
+--- a/src/form_help.hpp
++++ b/src/form_help.hpp
+@@ -92,5 +92,5 @@
+         {"animation", L"حرکت نوار پیشرفت را نرم‌تر می‌کند.", L"Smooth the progress bar between updates."},
+         {"low", L"هر بار یک فایل پردازش می‌شود و رابط کمتر بازترسیم می‌شود.", L"Process one file at a time and reduce screen updates."},
+-        {"threads", L"با ۱ فایل‌ها به نوبت و با ۳ حداکثر سه فایل هم‌زمان پردازش می‌شوند. عدد بیشتر ممکن است حافظهٔ بیشتری بخواهد. برای سیستم ضعیف ۱ را انتخاب کنید.", L"Use 1 to process one file at a time or 3 for up to three at once. More jobs can use more memory. Choose 1 for modest hardware."},
++        {"threads", L"با ۱ فایل‌ها به نوبت و با ۲ حداکثر دو فایل هم‌زمان پردازش می‌شوند. عدد بیشتر ممکن است حافظهٔ بیشتری بخواهد. برای سیستم ضعیف ۱ را انتخاب کنید.", L"Use 1 to process one file at a time or 2 for up to two at once. More jobs can use more memory. Choose 1 for modest hardware."},
+         {"lowPriority", L"اولویت فرایند پردازش را برای روان‌تر ماندن برنامه‌های دیگر کم می‌کند.", L"Reduce worker priority to keep other applications responsive."},
+         {"sound", L"پس از پایان پردازش یک صدای کوتاه پخش می‌شود.", L"Play a short sound when the batch finishes."},
+@@ -163,6 +163,6 @@
+             notes[key] = T(persian, english);
+     };
+-    note("threads", L"عدد ۱ یعنی فایل‌ها یکی‌یکی پردازش شوند. با عدد ۳ می‌توان تا سه فایل را هم‌زمان پردازش کرد. عدد بالاتر حافظهٔ بیشتری می‌خواهد.",
+-                    L"1 processes files one by one. 3 runs up to three at once. Higher values may use more memory.");
++    note("threads", L"عدد ۱ یعنی فایل‌ها یکی‌یکی پردازش شوند. با عدد ۲ می‌توان تا دو فایل را هم‌زمان پردازش کرد. عدد بالاتر حافظهٔ بیشتری می‌خواهد.",
++                    L"1 processes files one by one. 2 runs up to two at once. Higher values may use more memory.");
+     note("autoOpen", L"پس از ذخیرهٔ نتیجهٔ پاک‌سازی یا تبدیل، پوشه باز می‌شود. پیش‌نمایش پوشه‌ای باز نمی‌کند.",
+                      L"Open the folder after saving cleaned or converted files. Previews keep it closed.");
+--- a/src/pack.py
++++ b/src/pack.py
+@@ -118,5 +118,5 @@
+ with (B / "payload.bin").open("wb") as out:
+     if not (S / "python.exe").exists():
+-        for n in ("exif0", "exif1", "media0", "media1", "media2", "media3", "python0"):
++        for n in ("exif0", "exif1", "media0", "media1", "python0"):
+             out.write((B / (n + ".pack")).read_bytes())
+     for k, items in sorted(files.items(), key=lambda kv: "zz" if kv[0] == "app" else kv[0]):
+--- a/src/pictures.py
++++ b/src/pictures.py
+@@ -14,5 +14,5 @@
+ from common import ROOT, ctl, run, tool
+ 
+-Image.MAX_IMAGE_PIXELS = 80000000
++Image.MAX_IMAGE_PIXELS = 48000000
+ warnings.simplefilter("error", Image.DecompressionBombWarning)
+ try:
+--- a/src/preferences.hpp
++++ b/src/preferences.hpp
+@@ -31,5 +31,5 @@
+         if(!v.is_number_integer() || v<lo || v>hi) {valid=false;if(repair) v=value;}
+     };
+-    range("level",0,2,1);range("threads",1,6,1);range("zoom",0,3,0);
++    range("level",0,2,1);range("threads",1,2,1);range("zoom",0,3,0);
+     range("theme",0,5,0);range("accent",0,0x1000003,0);range("baseTone",-1,0xffffff,-1);
+     range("trimFirst",0,10000,0);range("trimLast",0,10000,0);
+--- a/src/resources.rc
++++ b/src/resources.rc
+@@ -13,5 +13,5 @@
+     BLOCK "040904B0"
+     BEGIN
+-       VALUE "FileDescription","MediaClean Portable"
++       VALUE "FileDescription","MediaClean Portable (x86)"
+        VALUE "FileVersion","2.6.0"
+        VALUE "ProductName","MediaClean"
+--- a/src/worker.py
++++ b/src/worker.py
+@@ -1080,5 +1080,5 @@
+         try:
+             common = [] if op == "dups" else common_promos(items, req, p)
+-            n = 1 if p["low"] or op == "dups" else max(1, min(6, int(p["threads"])))
++            n = 1 if p["low"] or op == "dups" else max(1, min(2, int(p["threads"])))
+             with ThreadPoolExecutor(n) as ex:
+                 for side in [False, True]:

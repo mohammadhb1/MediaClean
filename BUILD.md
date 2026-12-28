@@ -1,6 +1,8 @@
 # MediaClean 2.6.0 for Windows
 
-The offline source kit contains application source, the build scripts, the application icon, data and compressed runtime dependencies. The program is a Unicode Win32 C++17 desktop executable. Its embedded CPython 3.13.12 worker reads newline-delimited JSON over anonymous pipes. The worker and the inspection tools run locally. No HTTP server, web view, audio player, installation step or download is required to use the EXE.
+For other platforms, see the [Android build](android/README.md) and [Windows x86 kit](windows-x86/README.md).
+
+The x64 and ARM64 offline source kit contains application source, the build scripts, the application icon, data and compressed runtime dependencies. The program is a Unicode Win32 C++17 desktop executable. Its embedded CPython 3.13.12 worker reads newline-delimited JSON over anonymous pipes. The worker and the inspection tools run locally. No HTTP server, web view, audio player, installation step or download is required to use the EXE.
 
 Cleaning and verification run locally. Only the optional HTTPS assistant and confirmed PyPI download use outbound WinHTTP. The separate F10 API listens on loopback only when enabled.
 
