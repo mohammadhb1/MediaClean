@@ -4,6 +4,32 @@
 
 [راهنمای فارسی](Guide-FA.md) · [Release notes](RELEASE.md) · [Build and test](BUILD.md) · [Component notices](NOTICES.md)
 
+<details dir="rtl">
+<summary><strong>فارسی · معرفی برنامه، دانلود و شروع سریع</strong></summary>
+
+<div dir="rtl">
+
+### مدیاکلین چه کاری انجام می‌دهد؟
+
+با مدیاکلین می‌توانید مشخصات آهنگ، عکس و ویدئو را در ویندوز ببینید و ویرایش کنید. مثلاً می‌توانید کاور و نام هنرمند را نگه دارید، لینک‌ها را از متن چند آهنگ پاک کنید یا پیش از اشتراک عکس، اطلاعات موقعیت مکانی را حذف کنید. پاک‌سازی معمولی آفلاین است و فایل اصلی دست‌نخورده می‌ماند.
+
+### کدام فایل را بگیرم؟
+
+برای بیشتر رایانه‌های اینتل و AMD با ویندوز ۱۰ یا ۱۱، [نسخهٔ ۶۴ بیتی](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x64.exe) را بگیرید. [نسخهٔ آزمایشی ARM64](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-ARM64.exe) مخصوص ویندوز ۱۱ روی آرم است و ابزارهای پردازش آن با شبیه‌سازی اجرا می‌شوند. این نسخه هنوز روی دستگاه آرم آزمایش نشده است.
+
+### شروع سریع
+
+۱. فایل اجرایی را در پوشه‌ای که اجازهٔ ذخیره دارید باز کنید. برای آموزش روی خود برنامه کلید <kbd>F6</kbd> را بزنید.
+
+۲. فایل‌ها، پوشه یا یک آرشیو ZIP را وارد کنید. با <kbd>F2</kbd> تگ‌ها را ببینید. در حالت «متعادل» مواردی را که باید بمانند انتخاب کنید. «عمیق» استثنا نمی‌پذیرد و اگر بررسی ناقص باشد خروجی نمی‌سازد.
+
+۳. پیش‌نمایش را بررسی کنید. پس از پاک‌سازی با <kbd>F3</kbd> نتیجه را با ورودی مقایسه کنید. برای تبدیل و فشرده‌سازی <kbd>F5</kbd> و برای مدیریت کدک‌ها <kbd>F8</kbd> را بزنید.
+
+[راهنمای تصویری آفلاین](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Guide-FA.html) · [هش فایل‌های دانلودی](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/SHA256SUMS.txt)
+
+</div>
+</details>
+
 ![MediaClean desktop in Persian](docs/desktop.png)
 
 ## Download 2.6.0
