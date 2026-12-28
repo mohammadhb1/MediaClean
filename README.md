@@ -45,7 +45,7 @@ Open **Releases → v2.6.0**. Save the EXE in a writable folder and run it. No a
 | 10 or 11 on Intel or AMD x64 | [Windows x64](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x64.exe) | Intel and AMD PCs |
 | 11 on Arm | [Windows ARM64](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-ARM64.exe) | Experimental. Native ARM64 interface with separate x64 tools running under [Windows emulation](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation). |
 | Windows 10, 32-bit | [Windows x86](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86.exe) | Includes MP3 encoding. Up to two concurrent jobs. HEIF input is unavailable. |
-| Android 7.0+ | [MediaClean Lite • Universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) | One signed APK. [Mobile features, installation and limits](android/README.md). |
+| Android 7.0+ | [MediaClean Lite • Universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) | One signed APK. [Mobile features, installation and limits](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md). |
 
 Ordinary metadata cleaning works offline. MP3 encoding is built into x86 and Android. On Windows x64 and Windows 11 on Arm, open **F8** to add an encoder. The desktop instructions below use Windows shortcuts.
 
@@ -114,7 +114,9 @@ Read [BUILD.md](BUILD.md) to build with Zig 0.14.1 and Python. The repository in
 
 ## Source and redistribution
 
-For [Android](android/README.md), use the android directory or the Android source ZIP. It includes the Java MP3 encoder source and notices. For [Windows x86](windows-x86/README.md), use the Windows x86 source ZIP and the shared third-party source archive.
+[Component licenses and source packages by platform](PLATFORM-LICENSES.md) · [مجوزها و سورس هر نسخه](PLATFORM-LICENSES.md)
+
+For [Android](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md), use the android directory or the Android source ZIP. It includes the Java MP3 encoder source and notices. For [Windows x86](https://github.com/mohammadhb1/MediaClean/blob/main/windows-x86/README.md), use the Windows x86 source ZIP and the shared third-party source archive.
 
 For x64 and ARM64 download **MediaClean-2.6.0-Source.zip** and **MediaClean-2.6.0-ThirdParty-Sources.zip** from the same release. The first includes the app, tests, build scripts and seven runtime packs. The second supplies upstream sources and build information for bundled components. Keep both archives available alongside the executables. See [component notices](NOTICES.md), [licenses](licenses/) and the source supplement for details.
 

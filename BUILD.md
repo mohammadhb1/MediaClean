@@ -1,6 +1,6 @@
 # MediaClean 2.6.0 for Windows
 
-For other platforms, see the [Android build](android/README.md) and [Windows x86 kit](windows-x86/README.md).
+For other platforms, see the [Android build](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md) and [Windows x86 kit](https://github.com/mohammadhb1/MediaClean/blob/main/windows-x86/README.md).
 
 The x64 and ARM64 offline source kit contains application source, the build scripts, the application icon, data and compressed runtime dependencies. The program is a Unicode Win32 C++17 desktop executable. Its embedded CPython 3.13.12 worker reads newline-delimited JSON over anonymous pipes. The worker and the inspection tools run locally. No HTTP server, web view, audio player, installation step or download is required to use the EXE.
 

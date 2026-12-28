@@ -1,0 +1,26 @@
+#include <windows.h>
+1 ICON "src/icon.ico"
+1 24 "src/app.manifest"
+201 RCDATA "build/payload.bin"
+1 VERSIONINFO
+FILEVERSION 2,6,0,0
+PRODUCTVERSION 2,6,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+       VALUE "FileDescription","MediaClean Portable (x86)"
+       VALUE "FileVersion","2.6.0"
+       VALUE "ProductName","MediaClean"
+       VALUE "ProductVersion","2.6.0"
+       VALUE "OriginalFilename","MediaClean.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409,1200
+  END
+END

@@ -31,7 +31,3 @@ The bundled compact FFmpeg 7.1.6 runs as a child process. Its configuration enab
 The Windows applications and public source kit exclude the precompiled FFmpeg 7.1 essentials build by Gyan. If the user chooses F8 and confirms, the application downloads the original Windows x64 wheel of [imageio-ffmpeg 0.6.0](https://pypi.org/project/imageio-ffmpeg/0.6.0/#files) from the publisher's file host. Offline import of the same wheel is also available. Both the archive and the executable are checked before installation. A user can also select a trusted local executable. No optional engine is downloaded at startup.
 
 The notices and configuration in tools/codecs identify the supported external wheel. They do not include that executable or its complete corresponding source. The compact FFmpeg source is for a different build. Do not use it to justify redistribution of the external encoder.
-
-## Additional builds
-
-The Android edition includes jump3r 1.0.5 under LGPL-2.1-or-later. See [Android sources and licenses](android/README.md). The x86 desktop release uses its own runtime, including LAME 3.100 and ExifTool 13.71. See [x86 sources](windows-x86/README.md).

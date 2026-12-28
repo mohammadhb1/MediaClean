@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "title": "keep",
+    "artist": "keep",
+    "album": "keep",
+    "composer": "keep",
+    "year": "keep",
+    "genre": "keep",
+    "lyrics": "keep",
+    "syncedlyrics": "keep"
+  },
+  "cover": "keep",
+  "stripCover": true,
+  "signature": true,
+  "link": "https://t.me/Pantheon_Of_Melodies",
+  "signatureText": "",
+  "urlTag": true,
+  "authorUrlTag": true,
+  "lyricsLink": true,
+  "sites": true,
+  "handles": true,
+  "emails": true,
+  "obfuscated": true,
+  "scope": "*",
+  "trimFirst": 0,
+  "trimLast": 0,
+  "smartAds": false,
+  "smartCommon": false,
+  "redact": true,
+  "autoOpen": false
+}

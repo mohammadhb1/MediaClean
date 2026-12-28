@@ -40,4 +40,4 @@ Portable metadata editing and conversion for Windows and Android, with Persian a
 - [Windows x86 source](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86-Source.zip) includes the x86 runtime, build tools, LAME and ExifTool sources. Use the shared ThirdParty-Sources archive for FFmpeg, x264, zlib and other shared components.
 - [Android Lite source](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Source.zip) includes the app and jump3r source. The Android package is signed. Find its certificate fingerprint in the Android guide.
 
-Use the named source packages above for Android and x86. The automatic GitHub source downloads reflect the original Windows tag.
+The automatic GitHub source downloads include the desktop, windows-x86 and android source trees. For Windows, also download the shared ThirdParty-Sources archive. See the [license and source map](https://github.com/mohammadhb1/MediaClean/blob/v2.6.0/PLATFORM-LICENSES.md).
