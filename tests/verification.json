@@ -1,0 +1,76 @@
+{
+  "version": "2.6.0",
+  "exe": "MediaClean-2.6.0-Windows-x64.exe",
+  "sha256": "22fa8cf50c484f979611777368e6f6c4368db9a4458743ba9753c4e5604453af",
+  "size_bytes": 21880320,
+  "scope": "Windows x64. Both packaged and source-level checks are listed. Test inputs, paths, credentials and settings are excluded.",
+  "passed": {
+    "tests/audio_frame_checks.py": "11 tests including padding over 1 MiB, multiple ID3 and APE metadata blocks, large tails, tag signatures inside audio, AAC headers and malformed streams.",
+    "tests/generated_audio.py": "80 generated MP3, MP2 and ADTS AAC inputs. 65 valid inputs produced matching compressed streams and decoded PCM. All 15 malformed inputs rejected without publishing an output. Original digests verified. MP2 verified with the independent structural reader.",
+    "tests/engine_checks.py": "19 engine tests including padding after ID3, damaged frames and rejection cases.",
+    "tests/packaged_checks.py": "15 built-in checks, 100 synthetic MP3s in a ZIP, exact copy, deep cleaning and error reporting.",
+    "MP3 regression on local input": "Ten extra zero bytes after ID3v2.3. Verified all 7,051 audio frames and independently decoded audio in custom and deep modes. Verified cover count and URL in custom mode. Original input unchanged.",
+    "tests/ui_id3_padding.py": "Packaged desktop F3 in Persian. Two malformed inputs stopped with one diagnostic each and one padded input cleaned with identical audio.",
+    "Desktop launch": "Isolated settings, Persian interface, guide and signature settings.",
+    "MP3 encoder regression": "LAME3.99r on a local file in custom and deep modes. Unchanged decoded audio, original untouched. Both URLs, cover count, title, artist and album verified in custom mode.",
+    "tests/audio_audit_checks.py": "Structure, stream type and TTA checksums",
+    "tests/visual_audit_checks.py": "Structural verification for selected image and MP4 variants",
+    "tests/windows_url_checks.py": "Native Windows property store, ID3v2.3/4, editing, keep, remove and signature",
+    "tests/limited_audit_checks.py": "Deep MP2 and True Audio, selected images, MP4 and strict rejection of incomplete checks",
+    "tests/publication_checks.py": "Numbered outputs, artwork, reports, ZIP and concurrent writers",
+    "tests/ui_defaults.py": "Profile defaults and independent signature destinations, including a full restart",
+    "tests/ui_author_url.py": "F2 reads a real Windows property edit. Two independent links saved and verified through Windows.",
+    "tests/ui_smoke.py": "F2 edits, new profile from template, scrolling and 21-step tutorial",
+    "tests/ui_inventory.py": "MP4 in F2, balanced exception selection, F3 and deep plan",
+    "tests/ui_limited.py": "F3 and packaged MP2/TTA deep cleaning",
+    "tests/signature_checks.py": "Signature URLs, text, defaults and duplicate prevention",
+    "tests/lyrics_checks.py": "Batch edits, covers, timed text and format-specific tags",
+    "tests/metadata_checks.py": "Metadata policies and per-field changes",
+    "tests/conversion_checks.py": "Conversion fixtures, optional engine and unchanged originals",
+    "tests/mcp_checks.py": "Local client and proposal decisions",
+    "tests/assistant_checks.py": "Consent, mocked assistant, local request handling and presets",
+    "tests/fetch_checks.py": "Consent and rejection of truncated content",
+    "tests/codec_manager_checks.py": "Install, update, removal and unrelated file protection",
+    "tests/ui_appearance.py": "Colors, named themes and reusable swatches across restarts",
+    "tests/ui_conversion.py": "Image conversion, defaults, samples and intact source",
+    "tests/ui_preset_editor.py": "New preset from a template, rename and cancel",
+    "tests/ui_tours.py": "Interactive contextual walkthrough, Back, Next, Try and keyboard controls",
+    "tests/ui_mp3_presets.py": "FLAC to MP3 320, V0 and V2. PCM matches corresponding reference encodes",
+    "tests/ui_wheel.py": "Offline F8 wheel import, engine toggle and WAV to MP3",
+    "tests/ui_batch.py": "Selection, per-row changes, signature, PCM and F3",
+    "tests/ui_lyrics.py": "ZIP, Persian text, covers, URL and timing",
+    "tests/ui_bridge.py": "Local permissions, approval, rejection and revocation",
+    "tests/ui_convert_back.py": "ZIP and group choices, retained drafts, Back versus Close",
+    "tests/ui_return.py": "F4, profiles and AI prompt Back without sending",
+    "tests/ui_hints.py": "F11 and F8 refreshed status",
+    "tests/ui_metadata.py": "Selection, cover counts, Keep All and Deep ID3",
+    "tests/ui_extras.py": "Six address displays and compatibility with an existing ZIP",
+    "tests/preview_save.py": "Generated image, frame and cover export, pixel comparison and path checks"
+  },
+  "limitations": [
+    "Unsigned builds. Device-specific acceleration and third-party accounts were not verified.",
+    "Media coverage is finite. A successful metadata audit cannot exclude information inside the media samples or pixels.",
+    "Local bridge tested with fixtures. No external AI account, donation transfer or third-party wallet ownership verification."
+  ],
+  "generated_audio_results": {
+    "mode": "metadata removal, original files retained",
+    "MP3": {
+      "verified": 31
+    },
+    "AAC_ADTS": {
+      "verified": 19
+    },
+    "MP2": {
+      "verified": 15
+    },
+    "damaged_or_ambiguous_rejected": 15,
+    "encoded_and_decoded_audio_matched": 65,
+    "original_digests_unchanged": 80
+  },
+  "arm64": {
+    "exe": "MediaClean-2.6.0-Windows-ARM64.exe",
+    "sha256": "c9877c9e48f532e6cb4dacc1d9c6d1a6fc4dc5f7da5daaefc0d03df9dd741a9b",
+    "size_bytes": 21779968,
+    "scope": "Structural checks only. ARM64 GUI, manifest and matching application payload. The separate x64 tools require Windows 11 on Arm. No Arm hardware testing."
+  }
+}

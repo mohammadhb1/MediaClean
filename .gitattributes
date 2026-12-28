@@ -1,0 +1,7 @@
+# Preserve the exact bytes used by the embedded Python and license packs.
+* -text
+*.sh text eol=lf
+*.ico binary
+*.png binary
+*.pack binary
+*.zip binary
