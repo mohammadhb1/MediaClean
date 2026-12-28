@@ -1,8 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.mohammadhb1.mediaclean" android:versionCode="2060001" android:versionName="2.6.0">
+    package="io.github.mohammadhb1.mediaclean" android:versionCode="2060002" android:versionName="2.6.0">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35"/>
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:allowBackup="false" android:icon="@drawable/icon" android:label="MediaClean"
+    <application android:allowBackup="false" android:icon="@drawable/icon" android:label="MediaClean Lite"
         android:theme="@style/MediaClean" android:supportsRtl="true" android:usesCleartextTraffic="false">
         <provider android:name=".Preview" android:authorities="io.github.mohammadhb1.mediaclean.clip"
             android:exported="false" android:grantUriPermissions="true"/>

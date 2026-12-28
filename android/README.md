@@ -1,12 +1,12 @@
-# MediaClean for Android
+# MediaClean Lite for Android
 
 One APK for Android 7.0 and later. The app contains DEX bytecode and Android resources without processor-specific native libraries. Media support depends on the phone's decoders and encoders. No Windows codec pack is required.
 
-[Download the universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) · [SHA-256 checksums](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/SHA256SUMS.txt)
+[Download MediaClean Lite](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) · [SHA-256 checksums](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/SHA256SUMS.txt)
 
 <div dir="rtl">
 
-## شروع سریع
+## شروع سریع MediaClean Lite
 
 ۱. فایل APK را نصب کنید. اگر گوشی برای نصب مستقیم درخواست تأیید کرد، نشانی دانلود و امضای برنامه را بررسی کنید. در منوی بالای برنامه زبان، پوسته، راهنما و فهرست کدک‌های گوشی را پیدا می‌کنید.
 

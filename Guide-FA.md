@@ -11,7 +11,7 @@
 | ویندوز ۱۰ یا ۱۱ با پردازندهٔ Intel یا AMD و سیستم‌عامل ۶۴ بیتی | `MediaClean-2.6.0-Windows-x64.exe` نسخهٔ آزمایش‌شده است. |
 | ویندوز ۱۱ روی Arm | `MediaClean-2.6.0-Windows-ARM64.exe` آزمایشی است. رابط کاربری روی ARM64 اجرا می‌شود و ابزارهای پردازش از شبیه‌سازی x64 ویندوز استفاده می‌کنند. |
 | ویندوز ۱۰ نسخهٔ ۳۲ بیتی | [ویندوز x86](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86.exe) با کدگذار داخلی MP3. ورودی HEIF در این نسخه فعال نیست. |
-| اندروید ۷ به بالا | [نسخهٔ یونیورسال](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) و [راهنمای فارسی برنامه](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md) |
+| اندروید ۷ به بالا | [نسخهٔ Lite یونیورسال](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) و [راهنمای فارسی برنامه](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md) |
 | تبدیل صدا در نسخه‌های ویندوز x64 و ARM64 | ابتدا در `F8` روی «دریافت از PyPI» یا «ورود ZIP یا WHL» بزنید. سپس از `F5` یکی از پریست‌های MP3 را انتخاب کنید. |
 
 فایل‌های ویندوز امضای دیجیتال ندارند. فایل اندروید با کلید انتشار برنامه امضا شده است. برای بررسی سلامت دانلود، شناسهٔ هر فایل را با `SHA256SUMS.txt` مقایسه کنید.

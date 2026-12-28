@@ -98,7 +98,7 @@ public final class MainActivity extends StudioOptions {
         head.addView(logo,new LinearLayout.LayoutParams(dp(42),dp(42)));
         LinearLayout brand=col();pad(brand,6,0);
         TextView wordmark=label("MediaClean",19,ink,true);
-        TextView version=label("2.6.0  /  ANDROID",11,accent,false);
+        TextView version=label("2.6.0  /  LITE",11,accent,false);
         wordmark.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         version.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         add(brand,wordmark,0);add(brand,version,0);flex(head,brand,1);

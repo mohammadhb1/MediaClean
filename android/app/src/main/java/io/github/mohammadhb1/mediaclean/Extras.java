@@ -23,7 +23,7 @@ final class Extras {
     }
     static void notices(Ui a){
         LinearLayout b=a.col();
-        a.title(b,"MediaClean 2.6.0");
+        a.title(b,"MediaClean Lite 2.6.0");
         a.hint(b,"Android 7+  •  GPL-2.0-or-later\nMP3 • jump3r 1.0.5 • LGPL-2.1-or-later");
         a.hint(b,a.t("صدا، عکس و ویدئو روی دستگاه پردازش می‌شوند. برای تبدیل ویدئو توانایی کدک‌های گوشی مهم است. فایل‌های رمزدار و همهٔ شکل‌های یک فرمت پشتیبانی نمی‌شوند.",
             "Processing runs locally. Video export depends on installed device codecs. Encrypted archives and some file variants are unsupported."));

@@ -19,7 +19,7 @@
 
 برای [ویندوز ۱۰ نسخهٔ ۳۲ بیتی](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86.exe) فایل x86 را بگیرید. کدگذار MP3 داخل همین نسخه است.
 
-برای [اندروید ۷ به بالا](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) یک APK برای دستگاه‌های ۳۲ و ۶۴ بیتی عرضه شده است. برای انتخاب فایل و تنظیمات تبدیل، [راهنمای فارسی اندروید](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md) را ببینید. تبدیل ویدئو به کدک‌های گوشی بستگی دارد.
+برای [نسخهٔ Lite برای اندروید ۷ به بالا](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) یک APK برای دستگاه‌های ۳۲ و ۶۴ بیتی عرضه شده است. برای انتخاب فایل و تنظیمات تبدیل، [راهنمای فارسی اندروید](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md) را ببینید. تبدیل ویدئو به کدک‌های گوشی بستگی دارد.
 
 ### شروع سریع ویندوز
 
@@ -45,7 +45,7 @@ Open **Releases → v2.6.0**. Save the EXE in a writable folder and run it. No a
 | 10 or 11 on Intel or AMD x64 | [Windows x64](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x64.exe) | Intel and AMD PCs |
 | 11 on Arm | [Windows ARM64](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-ARM64.exe) | Experimental. Native ARM64 interface with separate x64 tools running under [Windows emulation](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation). |
 | Windows 10, 32-bit | [Windows x86](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86.exe) | Includes MP3 encoding. Up to two concurrent jobs. HEIF input is unavailable. |
-| Android 7.0+ | [Universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) | One signed APK. [Mobile features, installation and limits](android/README.md). |
+| Android 7.0+ | [MediaClean Lite • Universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) | One signed APK. [Mobile features, installation and limits](android/README.md). |
 
 Ordinary metadata cleaning works offline. MP3 encoding is built into x86 and Android. On Windows x64 and Windows 11 on Arm, open **F8** to add an encoder. The desktop instructions below use Windows shortcuts.
 

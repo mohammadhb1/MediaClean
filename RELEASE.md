@@ -7,7 +7,7 @@ Portable metadata editing and conversion for Windows and Android, with Persian a
 - **Windows 10 or 11 x64** — `MediaClean-2.6.0-Windows-x64.exe` is the tested build for Intel and AMD PCs.
 - **Windows 11 on Arm** — `MediaClean-2.6.0-Windows-ARM64.exe` has an ARM64 interface and x64 tools that use Windows emulation. This is an experimental build.
 - **Windows 10, 32-bit** — [Windows x86](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86.exe) includes MP3 encoding. Up to two concurrent jobs. HEIF decoding is unavailable.
-- **Android 7 or newer** — [Universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) includes MP3 320, V0 and V2. [Mobile features and limits](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md). Video export depends on the device. The mobile edition uses Android codecs and does not run Windows extensions.
+- **Android 7 or newer** — [MediaClean Lite • Universal APK](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Universal.apk) includes MP3 320, V0 and V2. [Mobile features and limits](https://github.com/mohammadhb1/MediaClean/blob/main/android/README.md). Video export depends on the device. The mobile edition uses Android codecs and does not run Windows extensions.
 - Save the EXE in a writable folder. Compare its digest with `SHA256SUMS.txt`. Windows executables are unsigned.
 
 ## Changes and highlights
@@ -38,6 +38,6 @@ Portable metadata editing and conversion for Windows and Android, with Persian a
 - `MediaClean-2.6.0-ThirdParty-Sources.zip` contains source materials for bundled dependencies, including the compact GPL FFmpeg 7.1.6 build and its libraries. See NOTICES.md, BUILD.md and the supplement for details. The optional external encoder is downloaded separately and is excluded from this release.
 
 - [Windows x86 source](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Windows-x86-Source.zip) includes the x86 runtime, build tools, LAME and ExifTool sources. Use the shared ThirdParty-Sources archive for FFmpeg, x264, zlib and other shared components.
-- [Android source](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Source.zip) includes the app and jump3r source. The Android package is signed. Find its certificate fingerprint in the Android guide.
+- [Android Lite source](https://github.com/mohammadhb1/MediaClean/releases/download/v2.6.0/MediaClean-2.6.0-Android-Source.zip) includes the app and jump3r source. The Android package is signed. Find its certificate fingerprint in the Android guide.
 
 Use the named source packages above for Android and x86. The automatic GitHub source downloads reflect the original Windows tag.
